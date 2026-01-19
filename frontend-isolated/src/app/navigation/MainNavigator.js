@@ -1,6 +1,7 @@
 import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { TouchableOpacity } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { useUser } from '../../contexts/UserContext';
 import { theme } from '../../common/styles/theme';
@@ -198,28 +199,397 @@ const MainNavigator = () => {
       
       {/* 登录成功后显示租客端的标签导航 */}
       <Stack.Screen name="TenantTabs" component={TenantTabNavigator} />
-      <Stack.Screen name="HouseDetail" component={HouseDetailScreen} />
-      <Stack.Screen name="StewardList" component={StewardListScreen} />
-      <Stack.Screen name="StewardDetail" component={StewardDetailScreen} />
-      <Stack.Screen name="OrderList" component={OrderListScreen} />
-      <Stack.Screen name="OrderDetail" component={OrderDetailScreen} />
-      <Stack.Screen name="EditUserInfo" component={EditUserInfoScreen} />
-      <Stack.Screen name="LifeCoin" component={LifeCoinScreen} />
-      <Stack.Screen name="Assistant" component={AssistantScreen} />
-      <Stack.Screen name="SmartAgent" component={SmartAgentPage} />
-      <Stack.Screen name="Knowledge" component={KnowledgePage} />
-      <Stack.Screen name="ServiceDetail" component={ServicePage} />
-      <Stack.Screen name="ContractList" component={ContractsScreen} />
-      <Stack.Screen name="RentPayment" component={ContractsScreen} />
-      <Stack.Screen name="RentApplications" component={ContractsScreen} />
-      <Stack.Screen name="MyHouses" component={LandlordHomeScreen} />
-      <Stack.Screen name="MyServices" component={ServicePage} />
-      <Stack.Screen name="MySteward" component={StewardDetailScreen} />
-      <Stack.Screen name="ServiceReviews" component={ServicePage} />
-      <Stack.Screen name="AccountSecurity" component={EditUserInfoScreen} />
-      <Stack.Screen name="Notifications" component={MyPage} />
-      <Stack.Screen name="Settings" component={MyPage} />
-      <Stack.Screen name="Favorites" component={MyPage} />
+      
+      {/* 房源详情页 */}
+      <Stack.Screen 
+        name="HouseDetail" 
+        component={HouseDetailScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 管家列表页 */}
+      <Stack.Screen 
+        name="StewardList" 
+        component={StewardListScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 管家详情页 */}
+      <Stack.Screen 
+        name="StewardDetail" 
+        component={StewardDetailScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 订单列表页 */}
+      <Stack.Screen 
+        name="OrderList" 
+        component={OrderListScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 订单详情页 */}
+      <Stack.Screen 
+        name="OrderDetail" 
+        component={OrderDetailScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 编辑用户信息页 */}
+      <Stack.Screen 
+        name="EditUserInfo" 
+        component={EditUserInfoScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 生活币页面 */}
+      <Stack.Screen 
+        name="LifeCoin" 
+        component={LifeCoinScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 助手页面 */}
+      <Stack.Screen 
+        name="Assistant" 
+        component={AssistantScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 智能经纪人页面 */}
+      <Stack.Screen 
+        name="SmartAgent" 
+        component={SmartAgentPage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 知识页面 */}
+      <Stack.Screen 
+        name="Knowledge" 
+        component={KnowledgePage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 服务详情页 */}
+      <Stack.Screen 
+        name="ServiceDetail" 
+        component={ServicePage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 服务页面 */}
+      <Stack.Screen 
+        name="ServicePage" 
+        component={ServicePage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 合同列表页 */}
+      <Stack.Screen 
+        name="ContractList" 
+        component={ContractsScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 租金支付页 */}
+      <Stack.Screen 
+        name="RentPayment" 
+        component={ContractsScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 租房申请页 */}
+      <Stack.Screen 
+        name="RentApplications" 
+        component={ContractsScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 我的房源页 */}
+      <Stack.Screen 
+        name="MyHouses" 
+        component={LandlordHomeScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 我的服务页 */}
+      <Stack.Screen 
+        name="MyServices" 
+        component={ServicePage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 我的管家页 */}
+      <Stack.Screen 
+        name="MySteward" 
+        component={StewardDetailScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 服务评价页 */}
+      <Stack.Screen 
+        name="ServiceReviews" 
+        component={ServicePage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 账户安全页 */}
+      <Stack.Screen 
+        name="AccountSecurity" 
+        component={EditUserInfoScreen} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 通知页面 */}
+      <Stack.Screen 
+        name="Notifications" 
+        component={MyPage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 设置页面 */}
+      <Stack.Screen 
+        name="Settings" 
+        component={MyPage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      
+      {/* 收藏页面 */}
+      <Stack.Screen 
+        name="Favorites" 
+        component={MyPage} 
+        options={({ navigation }) => ({
+          headerShown: true,
+          headerLeft: () => (
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{ paddingLeft: 15 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        })}
+      />
     </Stack.Navigator>
   );
 };

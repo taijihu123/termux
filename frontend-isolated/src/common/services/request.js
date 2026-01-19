@@ -50,6 +50,11 @@ instance.interceptors.request.use(
         console.log('🔍 Token已添加到Authorization头');
       } else {
         console.error('🔍 ERROR: 无法从AsyncStorage获取到Token');
+        // 抛出错误，让调用者知道需要登录
+        const error = new Error('未登录或登录已过期，请重新登录');
+        error.name = 'AuthError';
+        error.status = 401;
+        return Promise.reject(error);
       }
     }
     
